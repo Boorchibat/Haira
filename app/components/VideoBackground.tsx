@@ -5,9 +5,9 @@ import React, { useEffect, useRef } from "react";
 // How many screen heights of sliding it takes to play every frame
 const SCREENS_TO_FINISH = 2;
 
-// public/frames.jpg holds 60 frames in a grid: 10 across, 6 down
-const COLUMNS = 10;
-const ROWS = 6;
+// public/frames.jpg holds 40 frames in a grid: 8 across, 5 down
+const COLUMNS = 8;
+const ROWS = 5;
 const TOTAL_FRAMES = COLUMNS * ROWS;
 
 // which part of the big image shows frame number i
@@ -73,9 +73,9 @@ export const VideoBackground = () => {
     >
       <div
         ref={frameRef}
-        className="h-full shrink-0 aspect-[300/890] scale-125"
+        className="h-full shrink-0 aspect-[364/1080] scale-125"
         style={{
-          backgroundImage: "url(/frames.jpg)",
+          backgroundImage: "url(/FramesNew.jpg)",
           backgroundSize: `${COLUMNS * 100}% ${ROWS * 100}%`,
           backgroundPosition: framePosition(0),
         }}

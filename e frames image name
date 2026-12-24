@@ -1,0 +1,5 @@
+[35mHEAD:app/components/Santa.tsx[m[36m:[m[32m134[m[36m:[m        @key[1;31mframes[m wave {
+[35mHEAD:app/components/VideoBackground.tsx[m[36m:[m[32m8[m[36m:[m// public/[1;31mframes[m.jpg holds 60 [1;31mframes[m in a grid: 10 across, 6 down
+[35mHEAD:app/components/VideoBackground.tsx[m[36m:[m[32m11[m[36m:[mconst TOTAL_[1;31mFRAMES[m = COLUMNS * ROWS;
+[35mHEAD:app/components/VideoBackground.tsx[m[36m:[m[32m31[m[36m:[m      const i = Math.round(progress * (TOTAL_[1;31mFRAMES[m - 1));
+[35mHEAD:app/components/VideoBackground.tsx[m[36m:[m[32m78[m[36m:[m          backgroundImage: "url(/[1;31mframes[m.jpg)",
