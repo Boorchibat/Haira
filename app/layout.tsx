@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Bumdaria-Boorchi",
   description: "Mini Hairid Hairtaishv",
+  icons: {
+    icon: '/heart.svg',
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

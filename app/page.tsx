@@ -2,7 +2,13 @@
 
 import React, { useState, useRef } from "react";
 import { Santa } from "./components/Santa";
+import { VideoBackground } from "./components/VideoBackground";
 import Image from "next/image";
+import { FirstPage } from "./components/pages/FirstPage";
+import { ThirdPage } from "./components/pages/ThirdPage";
+import { FourthPage } from "./components/pages/FourthPage";
+import { FifthPage } from "./components/pages/FifthPage";
+import { SixthPage } from "./components/pages/SixthPage";
 
 const photos = [
   "/image1.png",
@@ -33,7 +39,10 @@ const rightDecorations = [
   { icon: "🌲", style: "right-0 bottom-32 text-5xl -rotate-12" },
 ];
 
+const totalPages = 6;
+
 const Page = () => {
+  const [page, setPage] = useState(0);
   const [opened, setOpened] = useState(false);
   const [fullScreen, setFullScreen] = useState(false);
   const [currentPhoto, setCurrentPhoto] = useState(0);
@@ -70,7 +79,10 @@ const Page = () => {
   };
 
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden bg-[#F8F0E8] flex items-center justify-center py-10">
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-[#F8F0E8] flex items-center justify-center pt-10 pb-24">
+      {/* VIDEO BACKGROUND */}
+      <VideoBackground />
+
       {/* DECORATIONS */}
       <div className="absolute left-0 top-0 h-full w-24 pointer-events-none">
         {leftDecorations.map((d) => (
@@ -88,152 +100,207 @@ const Page = () => {
         ))}
       </div>
 
-      {/* MAIN CONTENT */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6">
-        <p className="text-[#873F4D] tracking-[0.3em] text-xs mb-5">
-          DECEMBER 25, 2026
-        </p>
-
-        <h1 className="text-4xl md:text-6xl italic text-[#873F4D] mb-3">
-          Merry Christmas,
-        </h1>
-
-        <h2 className="text-5xl md:text-7xl italic text-[#873F4D] mb-8">
-          Bumdaria ♡
-        </h2>
-
-        <p className="text-[#873F4D] italic text-xl">
-          Hairn Chamd iin Christmas Bileg ugy
-        </p>
-
-        {/* ENVELOPE */}
+      {/* SLIDING PAGES */}
+      <div className="relative z-10 w-full overflow-hidden">
         <div
-          className={`relative w-72 h-48 md:w-96 md:h-64 transition-all duration-1000 ${
-            opened ? "mt-52 md:mt-72" : "mt-8"
-          }`}
+          className="flex transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${page * 100}%)` }}
         >
-          {/* LETTER */}
-          <div
-            className={`absolute left-1/2 -translate-x-1/2 w-[88%] bg-[#FFFDF7] rounded-sm shadow-xl transition-all duration-1000 ease-in-out ${
-              opened
-                ? "h-[180%] -translate-y-48 md:-translate-y-64 z-20"
-                : "h-[90%] translate-y-2 z-0"
-            }`}
-          >
-            <div className="h-full flex flex-col items-center p-4">
-              <p className="text-[#873F4D] italic text-lg mb-3">
-                For you, my love ♡
+          {/* PAGE 1 */}
+          <div className="w-full shrink-0">
+            <FirstPage setPage={setPage} />
+          </div>
+
+          {/* PAGE 2: LETTER */}
+          <div className="w-full shrink-0 flex justify-center">
+            <div className="flex flex-col items-center text-center px-6">
+              <p className="text-[#873F4D] tracking-[0.3em] text-xs mb-5">
+                DECEMBER 25, 2026
               </p>
 
-              {/* PHOTO SLIDESHOW */}
-              {opened && (
+              <h1 className="text-4xl md:text-6xl italic text-[#873F4D] mb-3">
+                Merry Christmas,
+              </h1>
+
+              <h2 className="text-5xl md:text-7xl italic text-[#873F4D] mb-8">
+                Bumdaria ♡
+              </h2>
+
+              <p className="text-[#873F4D] italic text-xl">
+                Hairn Chamd iin Christmas Bileg ugy
+              </p>
+
+              {/* ENVELOPE */}
+              <div
+                className={`relative w-72 h-48 md:w-96 md:h-64 transition-all duration-1000 ${
+                  opened ? "mt-52 md:mt-72" : "mt-8"
+                }`}
+              >
+                {/* LETTER */}
                 <div
-                  className="w-full h-70 shrink-0 relative bg-[#FFFDF7] rounded-sm overflow-hidden select-none cursor-grab"
-                  onPointerDown={handlePointerDown}
-                  onPointerUp={handlePointerUp}
-                  onPointerCancel={() => (touchStart.current = null)}
-                  style={{ touchAction: "pan-y" }}
+                  className={`absolute left-1/2 -translate-x-1/2 w-[88%] bg-[#FFFDF7] rounded-sm shadow-xl transition-all duration-1000 ease-in-out ${
+                    opened
+                      ? "h-[180%] -translate-y-48 md:-translate-y-64 z-20"
+                      : "h-[90%] translate-y-2 z-0"
+                  }`}
                 >
-                  <Image
-                    key={currentPhoto}
-                    src={photos[currentPhoto]}
-                    alt="Our memories"
-                    className="w-full h-full object-cover rounded-sm pointer-events-none"
-                    draggable={false}
-                    width={400}
-                    height={400}
+                  <div className="h-full flex flex-col items-center p-4">
+                    <p className="text-[#873F4D] italic text-lg mb-3">
+                      For you, my love ♡
+                    </p>
+
+                    {/* PHOTO SLIDESHOW */}
+                    {opened && (
+                      <div
+                        className="w-full h-70 shrink-0 relative bg-[#FFFDF7] rounded-sm overflow-hidden select-none cursor-grab"
+                        onPointerDown={handlePointerDown}
+                        onPointerUp={handlePointerUp}
+                        onPointerCancel={() => (touchStart.current = null)}
+                        style={{ touchAction: "pan-y" }}
+                      >
+                        <Image
+                          key={currentPhoto}
+                          src={photos[currentPhoto]}
+                          alt="Our memories"
+                          className="w-full h-full object-cover rounded-sm pointer-events-none"
+                          draggable={false}
+                          width={400}
+                          height={400}
+                        />
+
+                        {/* FULL SCREEN BUTTON */}
+                        <button
+                          onClick={() => setFullScreen(true)}
+                          className="absolute right-2 top-2 z-10 cursor-pointer rounded bg-black/40 px-2 py-1 text-white text-lg"
+                          aria-label="View full screen"
+                        >
+                          ⛶
+                        </button>
+
+                        {/* PHOTO COUNTER */}
+                        <p className="absolute bottom-2 left-0 w-full text-center text-white text-xs drop-shadow-lg pointer-events-none">
+                          {currentPhoto + 1} / {photos.length} ♡
+                        </p>
+
+                        {/* PREVIOUS PHOTO */}
+                        <button
+                          onClick={previousPhoto}
+                          className="absolute left-2 top-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg z-10"
+                          aria-label="Previous photo"
+                        >
+                          ‹
+                        </button>
+
+                        {/* NEXT PHOTO */}
+                        <button
+                          onClick={nextPhoto}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg z-10"
+                          aria-label="Next photo"
+                        >
+                          ›
+                        </button>
+                        <p className="absolute bottom-8 left-0 w-full text-center text-[#873F4D] italic text-sm pointer-events-none">
+                          {message[currentPhoto]}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* ENVELOPE BASE */}
+                <div className="absolute inset-0 rounded-lg shadow-2xl z-10 overflow-hidden">
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)",
+                      background: "#C8AE90",
+                    }}
                   />
+                </div>
 
-                  {/* FULL SCREEN BUTTON */}
+                {/* ENVELOPE FLAP */}
+                <div
+                  className={`absolute inset-x-0 top-0 h-1/2 pointer-events-none transition-transform duration-1000 ease-in-out ${
+                    opened ? "z-0" : "z-30"
+                  }`}
+                  style={{
+                    transformOrigin: "top center",
+                    transform: opened ? "rotateX(180deg)" : "rotateX(0deg)",
+                    clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+                    background: "#D5BFA3",
+                  }}
+                />
+
+                {/* HEARTS + CLICK PROMPT */}
+                {!opened && (
                   <button
-                    onClick={() => setFullScreen(true)}
-                    className="absolute right-2 top-2 z-10 cursor-pointer rounded bg-black/40 px-2 py-1 text-white text-lg"
-                    aria-label="View full screen"
+                    onClick={() => setOpened(true)}
+                    className="absolute inset-0 z-40 cursor-pointer text-[#873F4D] font-serif italic text-sm"
                   >
-                    ⛶
-                  </button>
+                    <span className="absolute top-[52%] left-0 w-full flex justify-center gap-2">
+                      <Image src="/heart.svg" alt="" width={32} height={32} />
+                      <Image src="/heart.svg" alt="" width={32} height={32} />
+                    </span>
 
-                  {/* PHOTO COUNTER */}
-                  <p className="absolute bottom-2 left-0 w-full text-center text-white text-xs drop-shadow-lg pointer-events-none">
-                    {currentPhoto + 1} / {photos.length} ♡
-                  </p>
-
-                  {/* PREVIOUS PHOTO */}
-                  <button
-                    onClick={previousPhoto}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg z-10"
-                    aria-label="Previous photo"
-                  >
-                    ‹
+                    <span className="absolute bottom-3 left-0 w-full">
+                      Ongoloroi, Mini Horhon Haira! ♡♡♡♡♡
+                    </span>
                   </button>
+                )}
+              </div>
 
-                  {/* NEXT PHOTO */}
-                  <button
-                    onClick={nextPhoto}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg z-10"
-                    aria-label="Next photo"
-                  >
-                    ›
+              {/* CLOSE LETTER */}
+              {opened && (
+                <div className="mt-4 flex flex-col items-center gap-2 text-[#873F4D] text-xs italic">
+                  <p>Swipe left for the next memory ♡</p>
+
+                  <button onClick={closeLetter} className="cursor-pointer underline">
+                    Close letter ↻
                   </button>
-                  <p className="absolute bottom-8 left-0 w-full text-center text-[#873F4D] italic text-sm pointer-events-none">
-                    {message[currentPhoto]}
-                  </p>
                 </div>
               )}
             </div>
           </div>
 
-          {/* ENVELOPE BASE */}
-          <div className="absolute inset-0 rounded-lg shadow-2xl z-10 overflow-hidden">
-            <div
-              className="absolute inset-0"
-              style={{
-                clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)",
-                background: "#C8AE90",
-              }}
-            />
+          {/* PAGE 3 */}
+          <div className="w-full shrink-0">
+            <ThirdPage setPage={setPage} />
           </div>
 
-          {/* ENVELOPE FLAP */}
-          <div
-            className={`absolute inset-x-0 top-0 h-1/2 pointer-events-none transition-transform duration-1000 ease-in-out ${
-              opened ? "z-0" : "z-30"
-            }`}
-            style={{
-              transformOrigin: "top center",
-              transform: opened ? "rotateX(180deg)" : "rotateX(0deg)",
-              clipPath: "polygon(0 0, 100% 0, 50% 100%)",
-              background: "#D5BFA3",
-            }}
-          />
+          {/* PAGE 4 */}
+          <div className="w-full shrink-0">
+            <FourthPage setPage={setPage} />
+          </div>
 
-          {/* HEARTS + CLICK PROMPT */}
-          {!opened && (
-            <button
-              onClick={() => setOpened(true)}
-              className="absolute inset-0 z-40 cursor-pointer text-[#873F4D] font-serif italic text-sm"
-            >
-              <span className="absolute top-[52%] left-0 w-full flex justify-center gap-2">
-                <Image src="/heart.svg" alt="" width={32} height={32} />
-                <Image src="/heart.svg" alt="" width={32} height={32} />
-              </span>
+          {/* PAGE 5 */}
+          <div className="w-full shrink-0">
+            <FifthPage setPage={setPage} />
+          </div>
 
-              <span className="absolute bottom-3 left-0 w-full">
-                Ongoloroi, Mini Horhon Haira! ♡♡♡♡♡
-              </span>
-            </button>
-          )}
+          {/* PAGE 6 */}
+          <div className="w-full shrink-0">
+            <SixthPage setPage={setPage} />
+          </div>
         </div>
+      </div>
 
-        {/* CLOSE LETTER */}
-        {opened && (
-          <div className="mt-4 flex flex-col items-center gap-2 text-[#873F4D] text-xs italic">
-            <p>Swipe left for the next memory ♡</p>
-
-            <button onClick={closeLetter} className="cursor-pointer underline">
-              Close letter ↻
-            </button>
-          </div>
+      {/* BACK / NEXT BUTTONS */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex gap-4 text-[#873F4D] italic">
+        {page > 0 && (
+          <button
+            onClick={() => setPage(page - 1)}
+            className="cursor-pointer rounded-full bg-white/80 px-4 py-2 shadow"
+          >
+            ‹ Back
+          </button>
+        )}
+        {page < totalPages - 1 && (
+          <button
+            onClick={() => setPage(page + 1)}
+            className="cursor-pointer rounded-full bg-white/80 px-4 py-2 shadow"
+          >
+            Next ›
+          </button>
         )}
       </div>
 
