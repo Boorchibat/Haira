@@ -36,10 +36,10 @@ export const EighthPage = ({ setPage }: { setPage: (page: number) => void }) => 
       <p className="text-3xl md:text-4xl mb-8">I love you ♡</p>
 
       <div className="w-full max-w-md rounded-[2rem] border border-pink-200 bg-[#FFF5F6] p-6 shadow-2xl">
-        <p className="mb-4 text-xl text-[#8A3B4B]">Send me your photos 📸</p>
+        <p className="mb-4 text-xl text-[#8A3B4B]">End Naded goy zurag yovulach gujin😏🙏</p>
 
         <label className="block cursor-pointer rounded-full border-2 border-dashed border-[#D9637F] py-4 text-[#8A3B4B]">
-          Choose photos
+          Choose what photos you want to send me😏
           <input
             type="file"
             accept="image/*"
