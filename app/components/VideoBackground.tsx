@@ -93,7 +93,7 @@ export const VideoBackground = () => {
         className="h-full w-full object-contain scale-150"
       />
       {/* soft cream layer so the text stays readable: raise /60 to fade more */}
-      <div className="absolute inset-0 bg-[#F8F0E8]/60" />
+   <div className="absolute inset-0 bg-black/40" />
     </div>
   );
 };

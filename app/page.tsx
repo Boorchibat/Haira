@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Santa } from "./components/Santa";
+import { Snow } from "./components/Snow";
 import { VideoBackground } from "./components/VideoBackground";
 import Image from "next/image";
 import { FirstPage } from "./components/pages/FirstPage";
@@ -9,6 +10,8 @@ import { ThirdPage } from "./components/pages/ThirdPage";
 import { FourthPage } from "./components/pages/FourthPage";
 import { FifthPage } from "./components/pages/FifthPage";
 import { SixthPage } from "./components/pages/SixthPage";
+import { SeventhPage } from "./components/pages/SeventhPage";
+import { EighthPage } from "./components/pages/EighthPage";
 
 const photos = [
   "/image1.png",
@@ -39,7 +42,7 @@ const rightDecorations = [
   { icon: "🌲", style: "right-0 bottom-32 text-5xl -rotate-12" },
 ];
 
-const totalPages = 6;
+const totalPages = 8;
 
 const Page = () => {
   const [page, setPage] = useState(0);
@@ -77,9 +80,10 @@ const Page = () => {
     setOpened(false);
     setCurrentPhoto(0);
   };
+const date = new Date();
 
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden bg-[#F8F0E8] flex items-center justify-center pt-10 pb-24">
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-black flex items-center justify-center pt-10 pb-24">
       {/* VIDEO BACKGROUND */}
       <VideoBackground />
 
@@ -114,20 +118,24 @@ const Page = () => {
           {/* PAGE 2: LETTER */}
           <div className="w-full shrink-0 flex justify-center">
             <div className="flex flex-col items-center text-center px-6">
-              <p className="text-[#873F4D] tracking-[0.3em] text-xs mb-5">
-                DECEMBER 25, 2026
+              <p className="text-white tracking-[0.3em] text-xs mb-5">
+                {date.toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
               </p>
 
-              <h1 className="text-4xl md:text-6xl italic text-[#873F4D] mb-3">
+              <h1 className="text-4xl md:text-6xl italic text-white mb-3">
                 Merry Christmas,
               </h1>
 
-              <h2 className="text-5xl md:text-7xl italic text-[#873F4D] mb-8">
+              <h2 className="text-5xl md:text-7xl italic text-white mb-8">
                 Bumdaria ♡
               </h2>
 
-              <p className="text-[#873F4D] italic text-xl">
-                Hairn Chamd iin Christmas Bileg ugy
+              <p className="text-white italic text-xl">
+                Hairn Chamd mini hamgi turtai zuragnud haruli
               </p>
 
               {/* ENVELOPE */}
@@ -145,7 +153,7 @@ const Page = () => {
                   }`}
                 >
                   <div className="h-full flex flex-col items-center p-4">
-                    <p className="text-[#873F4D] italic text-lg mb-3">
+                    <p className="text-[#8A3B4B] italic text-lg mb-3">
                       For you, my love ♡
                     </p>
 
@@ -281,6 +289,12 @@ const Page = () => {
           <div className="w-full shrink-0">
             <SixthPage setPage={setPage} />
           </div>
+           <div className="w-full shrink-0">
+            <SeventhPage setPage={setPage} />
+          </div>
+           <div className="w-full shrink-0">
+            <EighthPage setPage={setPage} />
+          </div>
         </div>
       </div>
 
@@ -303,6 +317,9 @@ const Page = () => {
           </button>
         )}
       </div>
+
+      {/* SNOW */}
+      <Snow />
 
       {/* SANTA */}
       <div className="fixed bottom-0 right-4 w-36 h-44 z-50 pointer-events-none">
