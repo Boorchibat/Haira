@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, Suspense } from "react";
 import { Santa } from "./components/Santa";
 import { Snow } from "./components/Snow";
 import { VideoBackground } from "./components/VideoBackground";
@@ -80,7 +80,7 @@ const Page = () => {
     setOpened(false);
     setCurrentPhoto(0);
   };
-const date = new Date();
+  const date = new Date();
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden bg-black flex items-center justify-center pt-10 pb-24">
@@ -112,7 +112,9 @@ const date = new Date();
         >
           {/* PAGE 1 */}
           <div className="w-full shrink-0">
-            <FirstPage setPage={setPage} />
+            <Suspense fallback={null}>
+              <FirstPage setPage={setPage} />
+            </Suspense>
           </div>
 
           {/* PAGE 2: LETTER */}
@@ -220,7 +222,8 @@ const date = new Date();
                   <div
                     className="absolute inset-0"
                     style={{
-                      clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)",
+                      clipPath:
+                        "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)",
                       background: "#C8AE90",
                     }}
                   />
@@ -262,7 +265,10 @@ const date = new Date();
                 <div className="mt-4 flex flex-col items-center gap-2 text-[#873F4D] text-xs italic">
                   <p>Swipe left for the next memory ♡</p>
 
-                  <button onClick={closeLetter} className="cursor-pointer underline">
+                  <button
+                    onClick={closeLetter}
+                    className="cursor-pointer underline"
+                  >
                     Close letter ↻
                   </button>
                 </div>
@@ -289,10 +295,10 @@ const date = new Date();
           <div className="w-full shrink-0">
             <SixthPage setPage={setPage} />
           </div>
-           <div className="w-full shrink-0">
+          <div className="w-full shrink-0">
             <SeventhPage setPage={setPage} />
           </div>
-           <div className="w-full shrink-0">
+          <div className="w-full shrink-0">
             <EighthPage setPage={setPage} />
           </div>
         </div>
