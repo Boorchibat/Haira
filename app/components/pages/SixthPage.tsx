@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+// change this path if your forms file has a different name
+import { createForm } from "../../lib/Form/createAndGetFrom";
 
 type Props = {
   setPage: React.Dispatch<React.SetStateAction<number>>;
@@ -9,22 +11,26 @@ type Props = {
 export const SixthPage = ({ setPage }: Props) => {
   const [wish, setWish] = useState("");
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false); // stops double sends
 
-  // opens her phone's share menu so she can send it to you
+  // saves her answer to the database
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `To be a better boyfriend this year: ${wish.trim()}`;
+    if (!wish.trim() || sending || sent) return;
+
+    setSending(true);
+    setStatus("");
 
     try {
-      if (navigator.share) {
-        await navigator.share({ text });
-        setStatus("Thank you ♡ I promise to try");
-      } else {
-        await navigator.clipboard.writeText(text);
-        setStatus("Copied ♡ Now paste it in our chat");
-      }
-    } catch {
+      await createForm({ answer: wish.trim() });
+      setSent(true);
+      setStatus("Thank you ♡ I promise to try");
+    } catch (error) {
+      console.error("CREATE FORM ERROR:", error);
       setStatus("It didn't send. Tap the button to try again");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -43,7 +49,9 @@ export const SixthPage = ({ setPage }: Props) => {
           onChange={(e) => {
             setWish(e.target.value);
             setStatus("");
+            setSent(false);
           }}
+          disabled={sending}
           required
           rows={5}
           placeholder="Tell me here..."
@@ -52,10 +60,10 @@ export const SixthPage = ({ setPage }: Props) => {
 
         <button
           type="submit"
-          disabled={!wish.trim()}
+          disabled={!wish.trim() || sending || sent}
           className="mt-3 w-full cursor-pointer rounded-full bg-[#873F4D] py-3 italic text-white disabled:opacity-50"
         >
-          Send it to me ♡
+          {sending ? "Sending..." : sent ? "Sent ♡" : "Send it to me ♡"}
         </button>
 
         {status && <p className="mt-3 italic text-black">{status}</p>}

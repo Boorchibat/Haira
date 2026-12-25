@@ -1,11 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+// use the same Cloudinary path that works in SeventhPage
+import { uploadToCloudinary } from "../../lib/cloudinary/uploadtocloudinary";
+import { createPhoto } from "../../lib/photos/createAndGetPhotos";
 
 export const EighthPage = ({ setPage }: { setPage: (page: number) => void }) => {
   const [photos, setPhotos] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const saved = useRef(new Set<File>()); // so a retry doesn't send twice
 
   useEffect(() => {
     return () => previews.forEach((url) => URL.revokeObjectURL(url));
@@ -17,17 +22,40 @@ export const EighthPage = ({ setPage }: { setPage: (page: number) => void }) => 
     setPreviews(files.map((file) => URL.createObjectURL(file)));
     setStatus("");
   };
+
+  // uploads each photo to Cloudinary, then saves its link in MongoDB
   const sendPhotos = async () => {
-    if (!navigator.canShare?.({ files: photos })) {
-      setStatus("This browser can't send them. Text them to me ♡");
-      return;
+    if (sending) return;
+    setSending(true);
+
+    let failed = 0;
+
+    for (const [i, file] of photos.entries()) {
+      if (saved.current.has(file)) continue;
+      setStatus(`Sending ${i + 1} of ${photos.length}...`);
+
+      try {
+        const uploaded = await uploadToCloudinary(file);
+
+        await createPhoto({
+          url: uploaded.secure_url,
+          publicId: uploaded.public_id,
+          caption: "From Haira ♡",
+        });
+
+        saved.current.add(file);
+      } catch (error) {
+        console.error("SEND PHOTO ERROR:", error);
+        failed++;
+      }
     }
-    try {
-      await navigator.share({ files: photos });
-      setStatus("Thank you, my love ♡");
-    } catch {
-      setStatus("Not sent yet. Tap the button to try again");
-    }
+
+    setSending(false);
+    setStatus(
+      failed === 0
+        ? "Thank you, my love ♡"
+        : `${failed} didn't send. Tap the button to try again`,
+    );
   };
 
   return (
@@ -44,6 +72,7 @@ export const EighthPage = ({ setPage }: { setPage: (page: number) => void }) => 
             type="file"
             accept="image/*"
             multiple
+            disabled={sending}
             className="sr-only"
             onChange={choosePhotos}
           />
@@ -65,9 +94,10 @@ export const EighthPage = ({ setPage }: { setPage: (page: number) => void }) => 
 
             <button
               onClick={sendPhotos}
-              className="mt-4 w-full cursor-pointer rounded-full bg-[#8A3B4B] py-3 text-white"
+              disabled={sending}
+              className="mt-4 w-full cursor-pointer rounded-full bg-[#8A3B4B] py-3 text-white disabled:opacity-50"
             >
-              Send to me ♡
+              {sending ? "Sending..." : "Send to me ♡"}
             </button>
           </>
         )}
