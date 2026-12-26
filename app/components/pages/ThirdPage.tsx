@@ -12,6 +12,7 @@ const letter = [
   "Энэ зун бид хоёр аль болох их цагийг хамтдаа өнгөрүүлж, хамтдаа олон сайхан дурсамж бүтээхийг үнэхээр хүсэж байна. Бас чамайг энэ зун бидэнтэй хамт хөдөө явна гэж найдаж байгаа. Би аав, ээж хоёроороо зөвшөөрүүлсэн шүү. Чамайг гэр бүлийнхэнтэйгээ танилцуулахыг маш их хүсэж байна. Учир нь би чамайг зүгээр нэг өнөөдрийнхөө амьдралд байлгахыг хүсдэг хүн гэж биш, харин ирээдүйгээ хамт бүтээж, нэг өдөр гэрлэхийг хүсдэг хүнээ гэж хардаг.",
   "Нэг л өдөр чамайг Парисын гудамжаар хөтлөлцөөд алхаж, Мальдивын далайн эрэг дээр хамт нар жаргахыг харж, дэлхийн хамгийн сайхан газруудаар хамтдаа аялахыг хүсдэг. Гэхдээ миний хувьд хамгийн чухал нь хаана очих, юу үзэхдээ биш, харин тэр бүх мөчийг чамтайгаа хамт өнгөрүүлэхэд байгаа юм. Би чамдаа хүссэн бүхнээ хийж, мөрөөдлөө биелүүлж, санаа зовох зүйл багатай, хайр дүүрэн, тав тухтай амьдрал бэлэглэхийн төлөө өдөр бүр хичээх болно.",
   "Би чамд үнэхээр их хайртай, Бундарья минь. Чамтай учирсан нь миний амьдралд тохиолдсон хамгийн сайхан зүйлсийн нэг. Хэрвээ амьдралаа дахин эхлүүлэх боломж олдсон ч би чамтай яг л тэр өдөр, яг л тэр OmeTV дээр дахин танилцахыг сонгоно. Чамтай учирсандаа би хэзээ ч харамсахгүй. Харин ч чамайг олж учирсандаа үргэлж талархаж явах болно. ❤️",
+  "Bi Dandal chamd hairtaishv haira, I love you❤️"
 ];
 
 export const ThirdPage = ({ setPage }: { setPage: (page: number) => void }) => {
@@ -25,7 +26,7 @@ export const ThirdPage = ({ setPage }: { setPage: (page: number) => void }) => {
         </p>
 
         <h1 className="text-4xl md:text-6xl italic text-white mb-3">
-          A letter for you ♡
+          Chamd neg letter bi bichsn ♡
         </h1>
 
         {/* ENVELOPE */}
@@ -45,12 +46,12 @@ export const ThirdPage = ({ setPage }: { setPage: (page: number) => void }) => {
             {opened && (
               // scrolling inside the letter doesn't move the background
               <div
-                className="h-full overflow-y-auto overscroll-contain p-5 text-left font-serif italic"
+                className="h-full overflow-y-auto overscroll-contain p-5 text-left font-serif"
                 onWheel={(e) => e.stopPropagation()}
                 onTouchMove={(e) => e.stopPropagation()}
               >
                 {letter.map((paragraph, i) => (
-                  <p key={i} className="text-[#873F4D] text-base mb-3">
+                  <p key={i} className="text-[#873F4D] text-normal mb-3">
                     {paragraph}
                   </p>
                 ))}
